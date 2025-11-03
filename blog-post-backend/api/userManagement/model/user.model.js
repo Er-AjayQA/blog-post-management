@@ -8,6 +8,11 @@ module.exports = (sequelize, Sequelize) => {
         allowNull: false,
         primaryKey: true,
       },
+      role: {
+        type: Sequelize.ENUM("admin", "author"),
+        allowNull: false,
+        defaultValue: "author",
+      },
       firstName: {
         type: Sequelize.STRING,
         allowNull: false,
@@ -85,6 +90,27 @@ module.exports = (sequelize, Sequelize) => {
         type: Sequelize.BOOLEAN,
         defaultValue: false,
       },
+      twitterLink: {
+        type: Sequelize.STRING,
+        allowNull: true,
+        set(value) {
+          this.setDataValue("twitterLink", value === "" ? null : value);
+        },
+      },
+      facebookLink: {
+        type: Sequelize.STRING,
+        allowNull: true,
+        set(value) {
+          this.setDataValue("facebookLink", value === "" ? null : value);
+        },
+      },
+      instagramLink: {
+        type: Sequelize.STRING,
+        allowNull: true,
+        set(value) {
+          this.setDataValue("instagramLink", value === "" ? null : value);
+        },
+      },
       isDeleted: {
         type: Sequelize.BOOLEAN,
         defaultValue: false,
@@ -99,7 +125,7 @@ module.exports = (sequelize, Sequelize) => {
       indexes: [
         {
           unique: true,
-          fields: ["email"],
+          fields: ["email", "username"],
         },
       ],
     }
