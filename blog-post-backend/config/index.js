@@ -20,6 +20,10 @@ db.sequelize = sequelize;
 db.Sequelize = Sequelize;
 
 // ********* Models & Relations ********* //
+db.um_user_master = require("../api/userManagement/model/user.model")(
+  sequelize,
+  Sequelize
+);
 
 // ********* Exports ********* //
 module.exports = db;
