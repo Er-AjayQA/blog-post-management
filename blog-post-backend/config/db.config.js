@@ -1,5 +1,5 @@
 const dbConfig = {
-  HOST: "127.0.01",
+  HOST: "127.0.0.1",
   USER: "root",
   PASSWORD: "ajay@2681993#",
   DB: "blogManagement",

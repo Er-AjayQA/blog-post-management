@@ -25,6 +25,9 @@ app.use(express.urlencoded({ extended: true }));
 //     console.error(err);
 //   });
 
+// ********* Consume Routes ********* //
+app.use("/api/v1", require("./api/userManagement/router/user.router"));
+
 // ********* Listen To Server ********* //
 app.listen(PORT, (error) => {
   error
